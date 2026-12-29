@@ -4,13 +4,13 @@ GPU-accelerated Monte Carlo engine for scientific
 computing and uncertainty quantification on legacy
 NVIDIA CUDA architectures.
 
-Version: 1.0.0-rc1
+Version: 1.0.0-rc1 (release candidate; main contains later metadata and documentation)
 
 ## Features
 
 - CPU and MATLAB GPU backends
 - Single-GPU and Multi-GPU execution
-- Native CUDA C++ backend
+- Standalone native CUDA C++ benchmark
 - Direct CUDA PTX integration
 - NVIDIA Maxwell SM 5.2 support
 - FP32 and FP64 computation
@@ -38,11 +38,12 @@ Version: 1.0.0-rc1
 
 Run:
 
+    mkdir -p results checkpoints
     ./build_cuda.sh
 
 ## MATLAB interface
 
-Add the matlab directory to the MATLAB path.
+Add the matlab directory to the MATLAB path. For scripts that assume the current working directory, run from matlab/. CPU-only execution does not require the CUDA build.
 
 Main functions:
 
@@ -102,6 +103,22 @@ and estimated execution time.
 
 Checkpoint recovery has passed simulated interruption
 tests. Actual power-loss recovery requires further testing.
+
+## Documentation
+
+- [Installation](docs/installation.md)
+- [Quick start](docs/quickstart.md)
+- [MATLAB API reference](docs/api_reference.md)
+- [Model development](docs/model_development.md)
+- [Numerical verification](docs/numerical_verification.md)
+- [Performance benchmarks](docs/benchmarks.md)
+- [Checkpoint recovery](docs/checkpoint_recovery.md)
+- [Research reproducibility and release checklist](docs/reproducibility.md)
+- [Changelog](CHANGELOG.md) and [contribution guidelines](CONTRIBUTING.md)
+
+## License and citation
+
+Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata. A DOI has not yet been assigned.
 
 ## Research applications
 
