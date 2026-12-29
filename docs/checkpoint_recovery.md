@@ -20,3 +20,7 @@ A Java OS lock prevents competing jobs using the same directory. A temporary v7.
 Only finished blocks are stored, not intermediate RK4 time steps. A half-computed block is recomputed. The engine still allocates full input and output arrays and reloads all valid blocks during resume.
 
 Historical tests simulate interruption after two of five blocks (N=10000, batch=2048), resume in the same MATLAB process, recover two blocks and calculate three; changed input is rejected and the reference agrees to the defined tolerance. This is not evidence of recovery through actual power loss or a killed process. Perform separate process tests before claiming that capability.
+
+## External process recovery
+
+RC2 additionally passed an external SIGKILL test with 100,000 samples. Two completed blocks were recovered in a new MATLAB process and 47 blocks were computed. Maximum CPU-reference difference was 0 K. Physical power-loss testing remains pending.

@@ -24,9 +24,11 @@ Observed on the tested server: 10,000 sample CPU/GPUs maximum analytical differe
 
 ## Release verification still required
 
-- Independent process interruption/restart and corrupted block tests; controlled power-loss testing if feasible.
-- Fresh clone CPU/GPU/dual GPU/PTX test run and preservation of raw outputs.
+- Corrupted block tests and controlled power-loss testing if feasible.
+- Preserve raw verification outputs in a research archive.
 - Actual physical application: independent reference, timestep refinement, trajectory/energy balances, comparison with observations and justified FP32/FP64 tolerances.
 - Statistical adequacy for the quantities of interest: sample-size study, independent replications or suitable confidence calculations for mean, tails and exceedance probabilities.
 
 Numerical agreement between implementations proves neither model validity nor physical prediction accuracy.
+
+See [RC2 verification results](release_verification_rc2.md) for clean-build and external-process recovery results.

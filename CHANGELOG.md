@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## v1.0.0-rc2 (2026-12-29)
+
+- Successful clean-build regression testing.
+- External SIGKILL checkpoint recovery test.
+- Recovery of 100,000-sample calculation with zero reference error.
 
 - BSD-3-Clause license and CITATION.cff metadata added after the initial tag.
 - Installation, API, model development, verification, benchmark, checkpoint and reproducibility guides.

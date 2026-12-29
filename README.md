@@ -4,7 +4,7 @@ GPU-accelerated Monte Carlo engine for scientific
 computing and uncertainty quantification on legacy
 NVIDIA CUDA architectures.
 
-Version: 1.0.0-rc1 (release candidate; main contains later metadata and documentation)
+Version: 1.0.0-rc2 (release candidate)
 
 ## Features
 
@@ -101,8 +101,8 @@ converted to GPU code.
 Automatic backend selection uses pilot measurements
 and estimated execution time.
 
-Checkpoint recovery has passed simulated interruption
-tests. Actual power-loss recovery requires further testing.
+Checkpoint recovery has passed simulated interruption and external SIGKILL recovery tests.
+Actual power-loss recovery requires further testing.
 
 ## Documentation
 
@@ -128,3 +128,7 @@ Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CIT
 - Monte Carlo uncertainty quantification
 - Verification, validation and uncertainty quantification
 
+
+## Release verification
+
+[Release candidate 2 verification](docs/release_verification_rc2.md)

@@ -27,3 +27,4 @@ keywords:
   - thermal modeling
   - NVIDIA Maxwell
   - multi-GPU
+version: "1.0.0-rc2"
