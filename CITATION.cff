@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the following metadata."
+type: software
+title: "MC-GPU Legacy: GPU-Accelerated Monte Carlo Uncertainty Quantification Framework"
+authors:
+  - family-names: Mukminov
+    given-names: Ihor
+    orcid: "https://orcid.org/0000-0002-3674-9289"
+    affiliation: "Odesa National University of Technology"
+repository-code: "https://github.com/Fatalre/MC-GPU-Legacy"
+license: BSD-3-Clause
+abstract: >
+  A computational framework for Monte Carlo uncertainty
+  quantification using legacy NVIDIA GPUs. The framework
+  provides MATLAB and native CUDA implementations,
+  multi-GPU execution, single- and double-precision
+  computation, checkpoint recovery, automatic backend
+  selection, and statistical convergence analysis.
+keywords:
+  - Monte Carlo
+  - GPU computing
+  - CUDA
+  - MATLAB
+  - uncertainty quantification
+  - verification and validation
+  - scientific computing
+  - thermal modeling
+  - NVIDIA Maxwell
+  - multi-GPU
