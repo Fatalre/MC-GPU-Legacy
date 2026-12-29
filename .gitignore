@@ -1,0 +1,10 @@
+bin/
+results/
+checkpoints/
+*.bak
+*.mat
+*.bin
+*.log
+*.asv
+*.m~
+__pycache__/
