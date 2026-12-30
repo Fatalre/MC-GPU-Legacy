@@ -170,3 +170,75 @@ Test design condition number:
 Test command:
 
     test_mc_sensitivity_prcc_v120
+
+## Morris elementary effects
+
+API:
+
+    [U,design] = mc_morris_design(D,R,levels,seed);
+
+    [stats,EE,meta] = mc_morris_effects(U,Y,design);
+
+The design generator creates randomized one-at-a-time
+trajectories in the normalized unit cube.
+
+Parameters:
+
+- D: number of input parameters.
+- R: number of independently randomized trajectories.
+- levels: even grid level count, at least four.
+- seed: random stream seed.
+
+The classical Morris step is defined as:
+
+    delta = levels / (2*(levels-1))
+
+The evaluation budget is R*(D+1).
+
+Each trajectory changes every parameter exactly once
+using randomized directions and parameter order.
+
+The generator preserves the global MATLAB random
+stream and supports reproducible trajectory prefixes.
+
+### Outputs
+
+- mu: mean signed elementary effects.
+- muStar: mean absolute elementary effects.
+- sigma: sample standard deviation of effects.
+- EE: R-by-D-by-Q elementary effect array.
+
+Effects are calculated with respect to normalized
+input coordinates.
+
+A high standard deviation can indicate nonlinear
+behavior or interactions. These contributions are
+not separated by the Morris method.
+
+The current implementation uses randomized
+trajectories without trajectory optimization.
+
+No confidence intervals are calculated at this stage.
+
+### Verification
+
+MATLAB R2025b verification completed on 2026-12-30.
+
+Four input parameters, 128 trajectories and six
+grid levels were tested.
+
+- All ten Morris verification groups passed.
+- All 33 correlation regression tests passed.
+- Analytical linear effects reproduced exactly
+  within FP64 tolerance.
+- Analytical interaction effects verified.
+- Nonlinear behavior, nested trajectory prefixes
+  and invalid trajectory rejection verified.
+
+Maximum linear-model effect standard deviation:
+
+    3.2911e-16
+
+Test command:
+
+    test_mc_morris_v120
