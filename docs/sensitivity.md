@@ -456,3 +456,137 @@ Test command:
 
 Reference: Jansen (1999), DOI
 10.1016/S0010-4655(98)00154-4.
+
+## Replicate-based Sobol estimator uncertainty
+
+API:
+
+    report = mc_sobol_replicate_uncertainty( ...
+        S,ST,seeds,alpha);
+
+The input arrays S and ST have dimensions:
+
+    D-by-Q-by-R
+
+where D is the number of parameters, Q is the
+number of model outputs, and R is the number
+of independently randomized replicates.
+
+Automated replicate study:
+
+    [report,S,ST] = mc_sobol_replicates( ...
+        modelFcn,D,N,seeds,method,alpha);
+
+Supported methods are ordinary Monte Carlo
+and randomized scrambled Sobol QMC.
+
+Both first-order and total-order indices use
+the same model evaluations within each replicate.
+
+The total evaluation budget is:
+
+    R*N*(D+2)
+
+### Statistical method
+
+The implementation calculates replicate means,
+sample standard deviations, standard errors
+and approximate pointwise Student-t confidence
+intervals using R-1 degrees of freedom.
+
+The default confidence level is 95 percent.
+
+The independent randomized replicate is the
+statistical analysis unit, not an individual
+point of a QMC sequence.
+
+Interaction contributions are calculated as
+paired differences within each replicate:
+
+    I_i = ST_i - S_i
+
+The statistical analysis preserves the
+dependence between the first-order and
+total-order estimates within each replicate.
+
+### Diagnostic safeguards
+
+- Duplicate replicate seeds are rejected.
+- At least two replicates are required.
+- Undefined replicate estimates are not
+  silently excluded.
+- Degenerate replicate variance is flagged.
+- Unavailable intervals are represented by NaN.
+- Confidence intervals are not artificially clipped.
+- Statistical calculations use FP64.
+
+Unique seeds alone do not establish statistical
+independence of externally supplied replicate data.
+
+A zero observed replicate variance does not
+establish zero estimator uncertainty.
+
+### Verification
+
+MATLAB R2025b verification completed on 2026-12-30.
+
+The Student-t reference calculation matched
+MATLAB exactly in the tested configuration.
+
+Test configuration:
+
+- Three independent uniform input parameters.
+- Three nonconstant analytical output functions.
+- One constant-output function.
+- 16 independently seeded replicates.
+- Base sample size N = 1024.
+- Seeds 73101 through 73116.
+- 81920 model evaluations per method.
+- Identical evaluation budgets for MC and QMC.
+
+Maximum absolute errors of replicate mean estimates:
+
+| Quantity | Ordinary MC | Scrambled Sobol QMC |
+|---|---:|---:|
+| First-order | 1.238441854224e-02 | 2.070599316516e-04 |
+| Total-order | 7.853836014784e-03 | 8.350143040070e-05 |
+
+For the tested configuration, QMC reduced
+these errors by approximately 59.8 and
+94.1 times, respectively.
+
+All statistical tables and replicate estimates
+were reproduced exactly in repeated calculations.
+
+Execution timing is excluded from exact
+reproducibility comparisons.
+
+All ten Stage 7 regression commands passed.
+
+### Limitations
+
+The confidence intervals are approximate,
+pointwise, and based on replicate variability.
+
+They are not simultaneous confidence regions
+and do not correct finite-sample estimator bias.
+
+Some ordinary MC confidence intervals did not
+contain the analytical sensitivity index in
+the Stage 7 test configuration.
+
+In particular, an approximate interval for
+the interaction contribution in an additive
+model excluded the exact value of zero.
+
+This outcome is retained as evidence of the
+limitations of finite-budget inference.
+
+Nominal coverage cannot be inferred from a
+single collection of randomized replicates.
+
+A broader empirical coverage study is required.
+
+Test command:
+
+    test_mc_sobol_uncertainty_v120
