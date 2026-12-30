@@ -101,3 +101,72 @@ Maximum difference against MATLAB Spearman:
 Test command:
 
     test_mc_sensitivity_spearman_v120
+
+## Partial rank correlation coefficient (PRCC)
+
+API:
+
+    [R,meta] = mc_sensitivity_prcc(P,Y);
+
+PRCC estimates partial associations between ranked
+input parameters and ranked model outputs while
+controlling for the remaining nonconstant inputs.
+
+The implementation uses:
+
+- Average ranks for tied observations.
+- QR-based orthogonal residual projections.
+- SVD-based design-rank diagnostics.
+- Condition number estimation.
+- FP64 statistical computations.
+
+Constant input columns are excluded from the
+control space and receive undefined coefficients.
+
+Rank-deficient active input designs are
+conservatively rejected.
+
+At least two residual dimensions are required.
+
+The relative design-rank tolerance and normalized
+residual-norm tolerance are both 1e-10.
+
+These thresholds are implementation-specific
+numerical safeguards, not universal criteria
+for scientific applicability.
+
+Undefined coefficients are represented by NaN.
+
+Metadata reports design rank, singular values,
+condition number, residual norms and valid pairs.
+
+PRCC describes conditional statistical association.
+It is not a causal or variance-based sensitivity
+index and can be misleading for nonmonotonic
+relationships.
+
+No p-values or confidence intervals are calculated
+by the screening module.
+
+### Verification
+
+MATLAB R2025b verification completed on 2026-12-30.
+
+- All 12 PRCC test groups passed.
+- All 12 Spearman regression tests passed.
+- All nine Pearson regression tests passed.
+- Exact collinearity was correctly detected.
+- Constant columns and undefined residuals were
+  correctly handled.
+
+Maximum difference against MATLAB partialcorr:
+
+    1.665334536938e-15
+
+Test design condition number:
+
+    3.151553
+
+Test command:
+
+    test_mc_sensitivity_prcc_v120
