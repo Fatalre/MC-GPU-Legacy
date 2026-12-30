@@ -136,3 +136,33 @@ The Gaussian copula transformation can alter
 the original marginal stratification properties.
 
 Verification: test_mc_sample_sobol_v110.
+
+## Analytical sampling verification
+
+The analytical benchmark compares ordinary Monte Carlo,
+randomized LHS and scrambled Sobol QMC at equal sample sizes.
+
+Sample sizes: 256, 1024, 4096 and 16384.
+
+Each method and sample size uses 32 seeded replicates.
+
+Five analytical functions cover additive behavior,
+parameter interactions, nonlinear behavior,
+discontinuous thresholds and correlated normal inputs.
+
+All analytical acceptance tests passed on MATLAB R2025b.
+
+At N=16384, the empirical MC-to-Sobol RMSE ratios were
+1569.2 for the interaction function,
+4330.9 for the exponential function,
+9.10 for the discontinuous function and
+70.20 for the correlated-normal function.
+
+The additive Sobol result reached floating-point
+precision and is not used as a general efficiency claim.
+
+These results describe the tested analytical functions.
+They are not hardware speedups or guarantees for
+arbitrary physical models.
+
+Verification: benchmark_sampling_analytic_v110.
