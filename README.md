@@ -149,3 +149,8 @@ See:
 
 Independent experimental validation remains a separate
 scientific task.
+
+## Sampling and statistical uncertainty
+
+- [Sampling methods and uncertainty analysis](docs/sampling.md)
+- [v1.1.0 release verification](docs/release_verification_v110.md)
