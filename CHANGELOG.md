@@ -1,5 +1,50 @@
 # Changelog
 
+## v1.0.0 (2026-12-30)
+
+First stable research-oriented release.
+
+### Scientific application
+
+- Nine-state greenhouse thermal model.
+- Physically constrained PCM and thermal storage parameters.
+- Conditional uncertainty quantification with 11 input groups.
+- Eight quantities of interest.
+- Verified FP64 RK4 integration with a 2.5 s timestep.
+
+### Numerical verification
+
+- 26 deterministic parameter scenarios.
+- 104 successful GPU QoI verification cases.
+- Three independent Monte Carlo ensembles of 10,000 realizations.
+- Exact numerical reproducibility of all 30,000 realizations after a clean build.
+- Statistical convergence confirmed from 5,000 realizations per seed.
+
+### Performance
+
+- CUDA PTX strict and FMA kernels for NVIDIA Maxwell SM 5.2.
+- Single-GPU and heterogeneous Multi-GPU execution.
+- Measured M6000 workflow speedup of 19.829x relative to eight CPU workers at 520 realizations.
+- Equal-precision FP64 benchmark documentation.
+
+### Reliability
+
+- SHA-256 checkpoint integrity verification.
+- Missing-block recovery and corrupted-block detection.
+- Parameter, configuration and source dependency validation.
+- Concurrent process locking.
+- Successful external SIGKILL recovery with zero QoI difference.
+
+### Limitations
+
+- Independent experimental validation remains a separate scientific task.
+- Greenhouse UQ distributions are conditional scenarios.
+- FP32 remains experimental for the refined greenhouse application.
+- Physical power-loss recovery has not been tested.
+
+DOI: https://doi.org/10.5281/zenodo.25791223
+
+
 ## v1.0.0-rc2 (2026-12-29)
 
 - Successful clean-build regression testing.
