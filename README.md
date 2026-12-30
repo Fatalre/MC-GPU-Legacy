@@ -1,12 +1,12 @@
 # MC-GPU Legacy
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25791223.svg)](https://doi.org/10.5281/zenodo.25791223)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25795494.svg)](https://doi.org/10.5281/zenodo.25795494)
 
 GPU-accelerated Monte Carlo engine for scientific
 computing and uncertainty quantification on legacy
 NVIDIA CUDA architectures.
 
-Version: 1.0.0 (stable release)
+Version: 1.1.0 (stable release)
 
 ## Features
 
@@ -23,12 +23,20 @@ Version: 1.0.0 (stable release)
 - Automatic backend calibration
 - Monte Carlo convergence analysis
 - Double-precision statistical postprocessing
+- Reproducible ordinary Monte Carlo sampling
+- Randomized Latin hypercube sampling
+- Scrambled Sobol quasi-Monte Carlo sampling
+- Bounded and truncated marginal distributions
+- Gaussian copula correlation
+- Mean, quantile and exceedance uncertainty estimation
+- Scientific report export and convergence visualization
 
 ## Tested environment
 
 - Ubuntu 26.04.1 LTS
 - MATLAB R2025b
 - Parallel Computing Toolbox
+- Statistics and Machine Learning Toolbox
 - CUDA Toolkit 12.4
 - GCC 13
 - NVIDIA Driver 580.196.11
@@ -120,7 +128,7 @@ Actual power-loss recovery requires further testing.
 
 ## License and citation
 
-Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata. Archived release identifier: [10.5281/zenodo.25791223](https://doi.org/10.5281/zenodo.25791223).
+Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata. Archived release identifier: [10.5281/zenodo.25795494](https://doi.org/10.5281/zenodo.25795494).
 
 ## Research applications
 
