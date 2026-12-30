@@ -105,3 +105,34 @@ independently randomized replicate designs rather
 than naive iid standard errors.
 
 Verification: test_mc_sample_lhs_v110.
+
+## Randomized Sobol QMC
+
+MATLAB API:
+
+    [P,meta,U] = mc_sample_sobol(spec,N,seed,R);
+
+Requires Statistics and Machine Learning Toolbox.
+
+The implementation uses MATLAB sobolset with
+MatousekAffineOwen randomization.
+
+Sample sizes must be powers of two, with N >= 2.
+
+Skip and leap are set to zero.
+
+The global MATLAB RNG state is restored after
+generation, including exceptional execution paths.
+
+Identical seeds and dimensions reproduce the same
+randomized base uniform design in MATLAB R2025b.
+
+Nested base sample prefixes are supported.
+
+Multiple independently randomized designs are
+required for statistical estimation uncertainty.
+
+The Gaussian copula transformation can alter
+the original marginal stratification properties.
+
+Verification: test_mc_sample_sobol_v110.
