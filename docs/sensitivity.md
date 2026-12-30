@@ -745,3 +745,87 @@ prescribed absolute convergence criteria.
 See [Greenhouse global sensitivity analysis](greenhouse_sensitivity_v120.md)
 for configuration, results, verification and
 scientific limitations.
+
+## Scientific sensitivity visualization and report export
+
+API:
+
+    report = greenhouse_export_sensitivity_v120( ...
+        stage8,stage9,outDir);
+
+The exporter consumes previously verified analytical
+and greenhouse sensitivity results without additional
+model evaluations.
+
+Supported figures:
+
+- Pearson, Spearman and PRCC correlation heatmaps.
+- First-order Sobol sensitivity heatmap.
+- Total-order Sobol sensitivity heatmap.
+- Combined interaction contribution heatmap.
+- Morris and Sobol comparison for each of eight QoIs.
+- Greenhouse sensitivity convergence diagnostics.
+- Analytical Ishigami and Sobol G convergence.
+- Empirical pointwise confidence interval coverage.
+
+The exporter produces 17 scientific figures in
+three formats:
+
+- Vector PDF.
+- PNG at 300 DPI.
+- Editable MATLAB FIG.
+
+Seven original CSV tables are copied without
+numerical transformations or rounding.
+
+A structured MATLAB report preserves sensitivity
+estimates, confidence intervals, convergence
+diagnostics and scientific scope metadata.
+
+### Interpretation
+
+Morris effects describe changes in normalized
+input coordinates.
+
+Standard Sobol indices require independent inputs.
+
+Combined interaction contributions are calculated
+as paired total-order minus first-order estimates.
+
+Approximate 95 percent confidence intervals are
+pointwise, not simultaneous confidence regions.
+
+Finite-sample estimates and confidence limits are
+not artificially clipped to the unit interval.
+
+The PCM temperature-range duration is explicitly
+identified as a phase-transition proxy.
+
+Empirical coverage figures display parameter-level
+means and ranges, not additional confidence intervals.
+
+A resolved sensitivity index satisfies the specified
+numerical precision and convergence criteria.
+This does not imply statistical significance.
+
+### Verification
+
+MATLAB R2025b verification and visual inspection
+completed on 2026-12-30.
+
+- All 17 scientific figures verified.
+- All 51 PDF, PNG and FIG files generated.
+- All editable FIG files successfully opened.
+- All seven copied statistical CSV tables identical.
+- Structured MAT report verified.
+- Original numerical sensitivity tables unchanged.
+- Common analytical legends visually verified.
+- Logarithmic convergence axes verified.
+- Scientific limitations preserved.
+
+Independent experimental validation is not established.
+
+Test command:
+
+    test_greenhouse_export_sensitivity_v120( ...
+        stage8,stage9,outDir);
