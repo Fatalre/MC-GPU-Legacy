@@ -166,3 +166,45 @@ They are not hardware speedups or guarantees for
 arbitrary physical models.
 
 Verification: benchmark_sampling_analytic_v110.
+
+## Mean estimation uncertainty
+
+MATLAB API:
+
+    S = mc_mean_uncertainty(values,'iid',0.05);
+    S = mc_mean_uncertainty(values,'replicates',0.05);
+
+The iid mode requires independent model outputs.
+
+The replicates mode requires independent estimates
+from randomized equal-budget sampling designs.
+
+For LHS and randomized Sobol, standard errors are
+computed across independent replicate estimates,
+not across dependent observations within a design.
+
+Student-t confidence intervals are approximate.
+Zero observed replicate variance is explicitly flagged.
+
+Coverage verification used 128 independent
+experiments, 16 replicates and 256 samples per
+replicate, giving 4096 model evaluations per
+experiment.
+
+Observed nominal 95% interval coverage:
+
+| Method | Interaction | Exponential |
+|---|---:|---:|
+| MC | 96.875% | 95.3125% |
+| LHS | 96.09375% | 96.875% |
+| Sobol | 93.75% | 94.53125% |
+
+No degenerate intervals were observed.
+
+Coverage results are specific to the tested functions
+and do not guarantee nominal coverage in general.
+
+Verification:
+
+- test_mc_mean_uncertainty_v110
+- benchmark_sampling_coverage_v110
