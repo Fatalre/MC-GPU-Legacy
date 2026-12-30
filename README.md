@@ -1,12 +1,12 @@
 # MC-GPU Legacy
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25795494.svg)](https://doi.org/10.5281/zenodo.25795494)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25807080.svg)](https://doi.org/10.5281/zenodo.25807080)
 
 GPU-accelerated Monte Carlo engine for scientific
 computing and uncertainty quantification on legacy
 NVIDIA CUDA architectures.
 
-Version: 1.1.0 (stable release)
+Version: 1.2.0 (stable release)
 
 ## Features
 
@@ -30,6 +30,14 @@ Version: 1.1.0 (stable release)
 - Gaussian copula correlation
 - Mean, quantile and exceedance uncertainty estimation
 - Scientific report export and convergence visualization
+- Pearson and Spearman correlation screening
+- Partial rank correlation coefficients (PRCC)
+- Morris elementary effects
+- First-order and total-order Sobol sensitivity indices
+- Replicate-based sensitivity estimator uncertainty
+- Analytical convergence and empirical coverage verification
+- Checkpoint-enabled greenhouse global sensitivity analysis
+- Scientific sensitivity figures and structured reports
 
 ## Tested environment
 
@@ -128,7 +136,7 @@ Actual power-loss recovery requires further testing.
 
 ## License and citation
 
-Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata. Archived release identifier: [10.5281/zenodo.25795494](https://doi.org/10.5281/zenodo.25795494).
+Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata. Archived release identifier: [10.5281/zenodo.25807080](https://doi.org/10.5281/zenodo.25807080).
 
 ## Research applications
 
@@ -162,3 +170,24 @@ scientific task.
 
 - [Sampling methods and uncertainty analysis](docs/sampling.md)
 - [v1.1.0 release verification](docs/release_verification_v110.md)
+
+## Global sensitivity analysis
+
+Version 1.2.0 introduces a verified global sensitivity
+analysis workflow, including correlation screening,
+Morris elementary effects, variance-based Sobol indices
+and replicate-based uncertainty estimation.
+
+The greenhouse application demonstrates global
+sensitivity analysis for 11 independent conditional
+uncertainty groups and eight quantities of interest.
+
+See:
+
+- [Sensitivity analysis methods](docs/sensitivity.md)
+- [Greenhouse sensitivity analysis](docs/greenhouse_sensitivity_v120.md)
+- [v1.2.0 release verification](docs/release_verification_v120.md)
+
+Standard Sobol indices require independent inputs.
+Independent experimental greenhouse validation
+remains a separate scientific task.
