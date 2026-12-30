@@ -285,3 +285,46 @@ Verification:
 
 - test_mc_tail_uncertainty_v110
 - benchmark_tail_coverage_v110
+
+## Scientific visualization and report export
+
+The mc_export_uncertainty function provides unified
+report generation for ordinary Monte Carlo, Latin
+hypercube and randomized Sobol sampling.
+
+Supported outputs:
+
+- Mean uncertainty tables in CSV.
+- Quantile uncertainty tables in CSV.
+- Exceedance probability tables in CSV.
+- Structured MATLAB MAT reports.
+- Empirical cumulative distribution functions.
+- Quantile confidence interval visualization.
+- Exceedance probability visualization.
+- Vector PDF figures.
+- PNG figures exported at 300 DPI.
+- Editable MATLAB FIG files.
+
+The figures distinguish primary and approximate
+confidence intervals and display the requested
+pointwise confidence level.
+
+Unbounded or unavailable quantile intervals are
+explicitly identified. Their omission from a plot
+does not imply zero uncertainty.
+
+An unavailable approximate interval is not
+interpreted as zero probability or zero variance
+of the underlying model output.
+
+For precise numerical confidence limits, use the
+exported CSV tables rather than visual estimates
+from figures.
+
+The plot_sampling_verification_v110 function
+provides equal-budget analytical convergence
+comparisons for MC, LHS and scrambled Sobol sampling.
+
+All three report export configurations passed
+automated tests and visual inspection in MATLAB R2025b.
+
