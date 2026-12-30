@@ -51,3 +51,53 @@ FP32 inputs and invalid-input rejection were verified.
 Test command:
 
     test_mc_sensitivity_pearson_v120
+
+## Spearman rank correlation screening
+
+API:
+
+    [R,meta] = mc_sensitivity_spearman(P,Y);
+
+The input and output matrix conventions are identical
+to those of the Pearson screening module.
+
+Spearman correlation is calculated as the Pearson
+correlation between ranked observations.
+
+The mc_rank_columns helper assigns average ranks
+to equal observations.
+
+Diagnostic metadata includes the number of redundant
+tied observations in each column, defined as the
+sample count minus the number of unique values.
+
+Spearman correlation detects monotonic association,
+including nonlinear monotonic relationships.
+
+It does not detect all forms of nonmonotonic
+dependence and is not a variance-based sensitivity
+index.
+
+Constant columns produce NaN coefficients.
+
+The core implementation does not require the
+Statistics and Machine Learning Toolbox.
+The verification script uses MATLAB corr and
+tiedrank as independent references.
+
+### Verification
+
+MATLAB R2025b verification completed on 2026-12-30.
+
+- All 12 Spearman test groups passed.
+- All nine Pearson regression tests passed.
+- Average ranks matched MATLAB tiedrank exactly.
+- Monotonic transformation invariance verified.
+
+Maximum difference against MATLAB Spearman:
+
+    8.881784197001e-16
+
+Test command:
+
+    test_mc_sensitivity_spearman_v120
