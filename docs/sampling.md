@@ -327,4 +327,3 @@ comparisons for MC, LHS and scrambled Sobol sampling.
 
 All three report export configurations passed
 automated tests and visual inspection in MATLAB R2025b.
-
