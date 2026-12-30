@@ -727,3 +727,21 @@ limits and coverage diagnostics.
 
 Execution timings are retained as metadata
 and excluded from exact numerical comparisons.
+
+## Greenhouse application
+
+Global sensitivity analysis was applied to the
+verified nine-state greenhouse thermal model
+using 11 independent conditional input groups
+and eight quantities of interest.
+
+The study combines correlation screening,
+Morris elementary effects, variance-based Sobol
+indices and replicate-based statistical uncertainty.
+
+All 264 final Sobol estimates satisfied the
+prescribed absolute convergence criteria.
+
+See [Greenhouse global sensitivity analysis](greenhouse_sensitivity_v120.md)
+for configuration, results, verification and
+scientific limitations.
