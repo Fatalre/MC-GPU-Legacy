@@ -590,3 +590,140 @@ A broader empirical coverage study is required.
 Test command:
 
     test_mc_sobol_uncertainty_v120
+
+## Analytical sensitivity benchmarks
+
+Stage 8 verifies the Sobol sensitivity estimators
+using two nonlinear analytical benchmark functions.
+
+### Benchmark functions
+
+Ishigami:
+
+- Three independent uniform input parameters.
+- Input range: [-pi, pi].
+- a = 7.
+- b = 0.1.
+- Nonmonotonic behavior and parameter interactions.
+
+Sobol G-function:
+
+- Six independent uniform input parameters.
+- Input range: [0, 1].
+- Coefficients: [0, 1, 4, 9, 19, 99].
+- Strong and weak parameter contributions.
+
+Analytical first-order, total-order and combined
+interaction contributions are calculated directly
+from known variance decomposition formulas.
+
+### Convergence study
+
+MATLAB R2025b verification completed on 2026-12-30.
+
+Methods:
+
+- Ordinary Monte Carlo.
+- Randomized scrambled Sobol QMC.
+
+Base sample sizes:
+
+    256, 1024, 4096, 16384
+
+Each configuration uses 32 seeded replicates.
+
+The convergence study required 18104320
+analytical model evaluations.
+
+At N=16384, aggregate RMSE values were:
+
+| Function | Index | MC | QMC |
+|---|---|---:|---:|
+| Ishigami | First-order | 0.008259204 | 0.000481484 |
+| Ishigami | Total-order | 0.006736666 | 0.000245645 |
+| Ishigami | Interaction | 0.011357123 | 0.000524688 |
+| Sobol G | First-order | 0.007858477 | 0.000330533 |
+| Sobol G | Total-order | 0.004039158 | 0.000262986 |
+| Sobol G | Interaction | 0.008820060 | 0.000388318 |
+
+The maximum absolute bias was 0.002109522,
+below the prespecified tolerance of 0.025.
+
+The maximum individual-index RMSE was
+0.013314837, below the tolerance of 0.06.
+
+All prespecified analytical accuracy criteria passed.
+
+At the largest tested sample size, scrambled Sobol
+QMC reduced aggregate RMSE by approximately
+15.4 to 27.4 times at equal evaluation budgets.
+
+QMC was not uniformly superior at every tested
+sample size and for every estimator.
+
+In particular, the maximum individual-index RMSE
+for Sobol G at N=256 was higher for QMC than MC.
+
+### Empirical confidence interval coverage
+
+Coverage configurations:
+
+- Base sample sizes 256 and 1024.
+- 16 independently randomized replicates.
+- 128 independent outer experiments per configuration.
+- Nominal pointwise confidence level of 95 percent.
+
+The coverage study required 68157440
+analytical model evaluations.
+
+All confidence intervals were available.
+
+Aggregated empirical coverage ranges:
+
+| Function | Method | Coverage range |
+|---|---|---|
+| Ishigami | MC | 94.01-96.35% |
+| Ishigami | QMC | 95.05-96.88% |
+| Sobol G | MC | 94.40-96.09% |
+| Sobol G | QMC | 95.44-97.01% |
+
+Across all 108 individual parameter-level
+configurations, observed coverage ranged from
+91.40625 to 99.21875 percent.
+
+The total number of analytical model evaluations
+in both Stage 8 studies was 86261760.
+
+### Interpretation and limitations
+
+These studies establish numerical verification
+and empirical statistical performance for the
+specified analytical functions and test settings.
+
+They do not establish universal confidence
+interval coverage or universal QMC superiority.
+
+Coverage summaries aggregate potentially
+dependent parameter-level outcomes and are
+descriptive diagnostics, not independent
+binomial samples.
+
+The estimator confidence intervals remain
+approximate and pointwise.
+
+No estimator clipping, selective seed removal
+or post hoc modification of acceptance
+thresholds was performed.
+
+### Reproduction
+
+    verify_sobol_analytical_v120(outDir);
+
+    verify_sobol_coverage_v120(outDir);
+
+The resulting MAT files preserve raw estimates,
+reference indices, seed information, confidence
+limits and coverage diagnostics.
+
+Execution timings are retained as metadata
+and excluded from exact numerical comparisons.
