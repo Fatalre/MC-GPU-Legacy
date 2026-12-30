@@ -134,3 +134,18 @@ Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CIT
 ## Release verification
 
 [Release candidate 2 verification](docs/release_verification_rc2.md)
+
+## Verified greenhouse application
+
+MC-GPU Legacy includes a nine-state greenhouse thermal
+model application with conditional Monte Carlo uncertainty
+quantification and validated FP64 checkpoint recovery.
+
+See:
+
+- [Release verification](docs/release_verification_v100.md)
+- [API reference](docs/api_reference.md)
+- [Greenhouse checkpoint verification](docs/greenhouse_checkpoint_verification.md)
+
+Independent experimental validation remains a separate
+scientific task.

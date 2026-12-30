@@ -60,3 +60,63 @@ Returns the built-in nine-state thermal benchmark descriptor. Optional variant '
 ## mc_checkpoint(action,...)
 
 Internal helper; users configure mc_run instead. Actions are open, read, write. Open returns state and onCleanup guard for a Java file lock; read returns found and result; write persists a new verified block. See [checkpoint recovery](checkpoint_recovery.md).
+
+## Greenhouse conditional UQ application
+
+### Direct FP64 QoI solver
+
+~~~matlab
+[Q, diagnostics] = greenhouse_qoi_ptx( ...
+    P, U, x0, Ts, h, startRow, 'fma');
+~~~
+
+- P: N-by-31 parameter matrix, double precision.
+- U: historical forcing matrix with three columns.
+- x0: nine initial state values.
+- Ts: historical sampling interval, seconds.
+- h: fixed RK4 integration step, seconds.
+- startRow: first observation included in QoI evaluation.
+- variant: strict or fma.
+- Q: N-by-8 quantity-of-interest matrix.
+- diagnostics: energy closure and finite flags.
+
+For the verified greenhouse scenario, Ts=10 s and h=2.5 s.
+
+### Multi-GPU solver
+
+~~~matlab
+[Q, diagnostics, info] = greenhouse_qoi_multigpu( ...
+    P, U, x0, Ts, h, startRow, 'fma', 0.72);
+~~~
+
+The split controls the fraction of realizations assigned
+to the first GPU worker. Performance must be calibrated
+for the actual devices and sample size.
+
+### Resumable Monte Carlo study
+
+~~~matlab
+greenhouse_mc_study_resumable_v10(refRoot,31001);
+~~~
+
+Requires the greenhouse reference evidence package,
+including frozen parameter specifications and forcing histories.
+
+The study generates 10,000 conditional Monte Carlo
+realizations per seed and stores validated checkpoints
+in a separate study directory.
+
+Use a fresh checkpoint directory after relocation.
+
+### Final verification scripts
+
+~~~matlab
+verify_stage9_ensemble_v10(refRoot);
+
+benchmark_greenhouse_final_v10(refRoot,outDir);
+
+benchmark_greenhouse_cpu_final_v10(refRoot,outDir);
+~~~
+
+See release_verification_v100.md for acceptance
+criteria, measured performance and scientific limitations.
