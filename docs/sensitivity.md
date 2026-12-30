@@ -242,3 +242,118 @@ Maximum linear-model effect standard deviation:
 Test command:
 
     test_mc_morris_v120
+
+## First-order Sobol sensitivity indices
+
+API:
+
+    [U,design] = mc_sobol_design(D,N,seed,method);
+
+    [S,meta] = mc_sobol_first_order(U,Y,design);
+
+The implementation uses the Jansen squared-difference
+estimator for first-order variance-based sensitivity
+indices.
+
+Supported sampling methods:
+
+- mc: ordinary Monte Carlo.
+- sobol: randomized scrambled Sobol QMC.
+
+The generator constructs a joint 2*D-dimensional
+design and partitions it into matrices A and B.
+
+The row layout is:
+
+    A; B; AB_1; ...; AB_D
+
+Each hybrid matrix AB_i is obtained by replacing
+column i of A with column i of B.
+
+The model evaluation budget is:
+
+    N*(D+2)
+
+Scrambled Sobol sampling requires a power-of-two N.
+
+### Independent input assumption
+
+Standard Sobol variance decomposition requires
+independent random inputs.
+
+Independent marginal transformations may be applied
+to the normalized design before model evaluation.
+
+Correlated Gaussian copula transformations must
+not be used with this standard Sobol estimator.
+
+Design validation checks dimensions and hybrid
+matrix consistency. It cannot establish physical
+or statistical independence of real model inputs.
+
+### Numerical estimator
+
+The first-order estimator is:
+
+    S_i = 1 - mean((Y_B-Y_AB_i).^2)/(2*V)
+
+V is the pooled population variance of outputs
+evaluated at matrices A and B.
+
+Statistical calculations use FP64.
+
+Output scaling reduces numerical overflow and
+underflow risks.
+
+Constant reference outputs produce NaN indices.
+
+Negative finite-sample estimates are retained.
+No artificial clipping or normalization is applied.
+
+Confidence intervals are not calculated at this stage.
+
+### Verification
+
+MATLAB R2025b verification completed on 2026-12-30.
+
+Test configuration:
+
+- Three independent uniform input parameters.
+- Base sample size N = 16384.
+- Seed 52001.
+- 81920 model evaluations per sampling method.
+- Three analytical nonconstant output functions.
+- One constant output for undefined-index testing.
+
+Maximum absolute analytical errors:
+
+| Sampling method | Maximum error | Acceptance tolerance |
+|---|---:|---:|
+| Ordinary Monte Carlo | 1.222038183263e-02 | 0.05 |
+| Scrambled Sobol QMC | 1.125751466996e-05 | 0.025 |
+
+For this test configuration, scrambled Sobol QMC
+reduced the maximum analytical error by approximately
+1086 times at the same model evaluation budget.
+
+This observation is specific to the tested functions,
+sample size and random seed. It is not a universal
+efficiency guarantee.
+
+All analytical, reproducibility, numerical scaling,
+design validation and invalid-input tests passed.
+
+All previous sensitivity and sampling regression
+commands passed.
+
+Test command:
+
+    test_mc_sobol_first_order_v120
+
+### Reference
+
+Jansen, M.J.W. (1999).
+Analysis of variance designs for model output.
+Computer Physics Communications, 117, 35-43.
+
+DOI: 10.1016/S0010-4655(98)00154-4
