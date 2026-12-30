@@ -27,5 +27,6 @@ keywords:
   - thermal modeling
   - NVIDIA Maxwell
   - multi-GPU
-version: "1.0.0-rc2"
-doi: "10.5281/zenodo.25747521"
+version: "1.0.0"
+doi: "10.5281/zenodo.25791223"
+date-released: "2026-12-30"

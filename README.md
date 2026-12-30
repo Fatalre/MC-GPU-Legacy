@@ -1,12 +1,12 @@
 # MC-GPU Legacy
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25747521.svg)](https://doi.org/10.5281/zenodo.25747521)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25791223.svg)](https://doi.org/10.5281/zenodo.25791223)
 
 GPU-accelerated Monte Carlo engine for scientific
 computing and uncertainty quantification on legacy
 NVIDIA CUDA architectures.
 
-Version: 1.0.0-rc2 (release candidate)
+Version: 1.0.0 (stable release)
 
 ## Features
 
@@ -91,7 +91,7 @@ interpreted as equal-precision comparisons.
 
 ## Limitations
 
-The benchmark is a simplified thermal model.
+The synthetic benchmark above uses a simplified thermal model.
 
 Each new scientific model requires independent
 verification, validation and numerical precision tests.
@@ -120,7 +120,7 @@ Actual power-loss recovery requires further testing.
 
 ## License and citation
 
-Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata. Archived release identifier: [10.5281/zenodo.25747521](https://doi.org/10.5281/zenodo.25747521).
+Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata. Archived release identifier: [10.5281/zenodo.25791223](https://doi.org/10.5281/zenodo.25791223).
 
 ## Research applications
 
@@ -134,3 +134,18 @@ Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CIT
 ## Release verification
 
 [Release candidate 2 verification](docs/release_verification_rc2.md)
+
+## Verified greenhouse application
+
+MC-GPU Legacy includes a nine-state greenhouse thermal
+model application with conditional Monte Carlo uncertainty
+quantification and validated FP64 checkpoint recovery.
+
+See:
+
+- [Release verification](docs/release_verification_v100.md)
+- [API reference](docs/api_reference.md)
+- [Greenhouse checkpoint verification](docs/greenhouse_checkpoint_verification.md)
+
+Independent experimental validation remains a separate
+scientific task.
