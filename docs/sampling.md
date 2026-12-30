@@ -208,3 +208,80 @@ Verification:
 
 - test_mc_mean_uncertainty_v110
 - benchmark_sampling_coverage_v110
+
+## Quantile and exceedance uncertainty
+
+MATLAB API:
+
+    S = mc_tail_uncertainty(Y,p,thresholds,'iid',0.05);
+
+    S = mc_tail_uncertainty(Y,p,thresholds,'replicates',0.05);
+
+The iid mode accepts an N-by-D matrix of independent
+model outputs.
+
+The replicates mode accepts an N-by-D-by-R array
+of equal-budget independently randomized designs.
+
+One exceedance threshold is required per output.
+
+### Ordinary Monte Carlo
+
+Quantile confidence intervals use binomial
+order statistics.
+
+Exceedance probabilities use Clopper-Pearson
+binomial confidence intervals.
+
+### LHS and randomized Sobol
+
+Point quantile estimates use midpoint-interpolated
+quantiles within independently randomized replicates.
+
+Primary conservative confidence bounds use
+Hoeffding concentration across independent designs
+and empirical CDF inversion for quantiles.
+
+The conservative bounds assume unbiased replicate
+CDF estimates and independent randomized designs.
+
+Conservative bounds may be wide or unbounded,
+especially for extreme quantiles and limited
+numbers of replicates.
+
+Approximate Student-t replicate intervals are
+reported separately and may not achieve nominal
+coverage for arbitrary output distributions.
+
+Zero replicate variance disables approximate
+interval reporting, but conservative bounds remain
+available.
+
+Zero observed exceedances do not establish zero risk.
+
+### Verification
+
+Initial inverse-empirical-CDF replicate quantiles
+exhibited systematic median bias and zero observed
+coverage for stratified uniform medians.
+
+Midpoint interpolation substantially reduced
+this bias.
+
+At N=1024 and 16 replicates, approximate uniform
+median interval coverage improved from 0% to
+96.875% for both LHS and Sobol.
+
+Conservative intervals covered all tested quantities
+in the revised analytical coverage study.
+
+This does not imply that the intervals are narrow
+or that approximate intervals have universal coverage.
+
+For precise rare-event inference, consider independent
+ordinary Monte Carlo or additional randomized designs.
+
+Verification:
+
+- test_mc_tail_uncertainty_v110
+- benchmark_tail_coverage_v110
