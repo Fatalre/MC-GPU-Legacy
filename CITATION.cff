@@ -20,6 +20,12 @@ abstract: >
   randomized Latin hypercube and scrambled Sobol
   sampling, Gaussian copula transformations, statistical
   uncertainty estimation, and scientific report export.
+  Version 1.2.0 introduces global sensitivity analysis
+  using Pearson and Spearman correlations, partial rank
+  correlation coefficients, Morris elementary effects,
+  first-order and total-order Sobol indices, replicate-based
+  estimator uncertainty, analytical benchmark verification,
+  and a checkpoint-enabled greenhouse sensitivity application.
 keywords:
   - Monte Carlo
   - GPU computing
@@ -36,6 +42,12 @@ keywords:
   - Sobol sequences
   - Gaussian copula
   - statistical uncertainty
-version: "1.1.0"
-doi: "10.5281/zenodo.25795494"
+  - global sensitivity analysis
+  - Morris method
+  - Sobol sensitivity indices
+  - partial rank correlation
+  - variance-based sensitivity analysis
+  - numerical reproducibility
+version: "1.2.0"
+doi: "10.5281/zenodo.25807080"
 date-released: "2026-12-30"

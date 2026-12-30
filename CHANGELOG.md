@@ -1,5 +1,82 @@
 # Changelog
 
+## v1.2.0 (2026-12-30)
+
+Global sensitivity analysis and scientific verification release.
+
+### Sensitivity analysis
+
+- Pearson linear correlation screening.
+- Spearman rank correlation screening with average tie ranks.
+- Partial rank correlation coefficients (PRCC).
+- Numerical conditioning and rank diagnostics.
+- Morris elementary effects with reproducible trajectories.
+- First-order and total-order Sobol sensitivity indices.
+- Joint pick-freeze designs using MC and scrambled Sobol QMC.
+- Combined interaction contribution diagnostics.
+- Replicate-based approximate pointwise confidence intervals.
+- Explicit handling of undefined and degenerate estimates.
+
+### Analytical verification
+
+- Ishigami and Sobol G benchmark functions.
+- Equal-budget Monte Carlo and randomized QMC comparisons.
+- Analytical convergence and empirical coverage studies.
+- 86,261,760 analytical model evaluations per complete
+  sensitivity verification study.
+
+### Greenhouse application
+
+- Eleven independent conditional uncertainty groups.
+- Eight quantities of interest.
+- Screening using 30,000 existing Monte Carlo realizations.
+- 1,536 Morris model evaluations.
+- 425,984 Sobol model evaluations.
+- Sixteen independently randomized Sobol replicates.
+- Final Sobol base sample size of 2048.
+- All 264 final sensitivity estimates satisfy the stated
+  numerical resolution criteria.
+- FP64 CUDA PTX integration and checkpoint recovery.
+
+### Scientific visualization
+
+- Correlation screening plots.
+- Morris elementary effects visualization.
+- Sobol first-order and total-order sensitivity plots.
+- Interaction contribution visualization.
+- Sensitivity convergence and analytical coverage plots.
+- Seventeen scientific figures.
+- PDF, PNG, FIG, CSV and MAT export.
+
+### Release verification
+
+- Clean compilation of seven Maxwell CUDA artifacts.
+- All 32 regression commands passed.
+- Exact reproduction of 65 statistical MAT fields.
+- Exact reproduction of 185 greenhouse MAT fields.
+- Fresh computation of 427,520 greenhouse realizations.
+- Zero numerical difference in reproduced QoIs and
+  energy diagnostics.
+- Maximum relative energy closure of 1.590939277386e-11.
+- Complete structured scientific report reproduced exactly.
+- Portable numerical comparison functions.
+- 449 evidence file checksums verified.
+
+### Limitations
+
+- Standard Sobol indices require independent inputs.
+- Correlation screening does not establish causality.
+- Approximate pointwise confidence intervals do not
+  guarantee simultaneous coverage.
+- Greenhouse sensitivity results are conditional on
+  the selected uncertainty scenario.
+- Independent experimental greenhouse validation
+  remains a separate scientific task.
+- FP32 is not accepted for production greenhouse UQ.
+- Physical power-loss checkpoint recovery remains untested.
+
+DOI: https://doi.org/10.5281/zenodo.25807080
+
 ## v1.1.0 (2026-12-30)
 
 Sampling and statistical uncertainty analysis release.
