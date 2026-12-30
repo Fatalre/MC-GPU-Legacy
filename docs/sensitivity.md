@@ -357,3 +357,102 @@ Analysis of variance designs for model output.
 Computer Physics Communications, 117, 35-43.
 
 DOI: 10.1016/S0010-4655(98)00154-4
+
+## Total-order Sobol sensitivity indices
+
+API:
+
+    [ST,meta] = mc_sobol_total_order(U,Y,design);
+
+The total-order estimator uses the same pick-freeze
+design and model outputs as the first-order estimator.
+
+No additional model evaluations are required.
+
+The Jansen total-order estimator is:
+
+    ST_i = mean((Y_A-Y_AB_i).^2)/(2*V)
+
+V is the pooled population variance of outputs
+evaluated at matrices A and B.
+
+The total-order index includes the individual
+contribution of a parameter and all variance
+contributions from interactions involving that
+parameter.
+
+For independent inputs, the population quantity
+
+    ST_i - S_i
+
+represents the combined interaction contribution
+involving parameter i.
+
+This difference does not identify individual
+pairwise or higher-order interaction components.
+
+### Numerical behavior
+
+- FP64 statistical calculations.
+- Output scaling for numerical robustness.
+- Shared pick-freeze design validation.
+- Undefined indices for constant reference outputs.
+- Exact zero estimates for tested inactive parameters.
+- No artificial clipping of finite-budget estimates.
+- Explicit detection of estimates above one.
+
+Finite-sample estimates may exceed one.
+
+Differences between first-order and total-order
+estimates can also be affected by sampling error.
+
+Independent input parameters are required.
+
+Confidence intervals are not calculated at this stage.
+
+### Verification
+
+MATLAB R2025b verification completed on 2026-12-30.
+
+Test configuration:
+
+- Three independent uniform input parameters.
+- Base sample size N = 16384.
+- Seed 52001.
+- 81920 model evaluations per sampling method.
+- Three analytical nonconstant test functions.
+- One constant-output test function.
+
+Both first-order and total-order indices were
+computed using identical model evaluations.
+
+| Diagnostic | Ordinary MC | Scrambled Sobol QMC |
+|---|---:|---:|
+| Maximum analytical error | 4.520670698789e-03 | 1.110620147848e-05 |
+| Maximum interaction error | 1.261215497635e-02 | 2.235817320889e-05 |
+| Direct estimator difference | 1.443289932013e-15 | 3.996802888651e-15 |
+
+For this test configuration, scrambled Sobol QMC
+reduced the maximum total-order analytical error
+by approximately 407 times at an identical
+model evaluation budget.
+
+This result is specific to the tested functions,
+sample size and random seed.
+
+A deterministic small-sample test verified that
+a total-order estimate of 1.96 was retained
+without clipping.
+
+All numerical, analytical, reproducibility,
+invalid-input and regression tests passed.
+
+All nine Stage 6 regression commands completed
+successfully.
+
+Test command:
+
+    test_mc_sobol_total_order_v120
+
+Reference: Jansen (1999), DOI
+10.1016/S0010-4655(98)00154-4.
