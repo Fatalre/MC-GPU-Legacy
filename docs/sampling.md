@@ -76,3 +76,32 @@ test_mc_sample_v110 verifies:
 
 No GPU or Statistics and Machine Learning Toolbox
 is required for ordinary Monte Carlo sampling.
+
+## Latin hypercube sampling
+
+MATLAB API:
+
+    [P,meta,U] = mc_sample_lhs(spec,N,seed,R);
+
+Randomized independent permutations and within-stratum
+uniform samples provide one observation per probability
+stratum in every independent base dimension.
+
+The implementation uses a dedicated MT19937 stream
+and preserves the global MATLAB RNG state.
+
+All previously supported marginal distributions
+and Gaussian copula correlations are available.
+
+Exact marginal stratification is guaranteed in the
+independent base uniform design, but generally not
+after the Gaussian copula transformation.
+
+Increasing N generates a new Latin hypercube design.
+Nested sample prefixes are not guaranteed.
+
+Statistical estimation errors must be assessed using
+independently randomized replicate designs rather
+than naive iid standard errors.
+
+Verification: test_mc_sample_lhs_v110.
