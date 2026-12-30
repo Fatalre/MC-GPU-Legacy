@@ -16,6 +16,10 @@ abstract: >
   multi-GPU execution, single- and double-precision
   computation, checkpoint recovery, automatic backend
   selection, and statistical convergence analysis.
+  Version 1.1.0 adds reproducible Monte Carlo,
+  randomized Latin hypercube and scrambled Sobol
+  sampling, Gaussian copula transformations, statistical
+  uncertainty estimation, and scientific report export.
 keywords:
   - Monte Carlo
   - GPU computing
@@ -27,6 +31,11 @@ keywords:
   - thermal modeling
   - NVIDIA Maxwell
   - multi-GPU
-version: "1.0.0"
-doi: "10.5281/zenodo.25791223"
+  - Latin hypercube sampling
+  - quasi-Monte Carlo
+  - Sobol sequences
+  - Gaussian copula
+  - statistical uncertainty
+version: "1.1.0"
+doi: "10.5281/zenodo.25795494"
 date-released: "2026-12-30"

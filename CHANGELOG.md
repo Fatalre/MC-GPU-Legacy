@@ -1,5 +1,57 @@
 # Changelog
 
+## v1.1.0 (2026-12-30)
+
+Sampling and statistical uncertainty analysis release.
+
+### Sampling
+
+- Reproducible ordinary Monte Carlo.
+- Randomized Latin hypercube sampling.
+- Scrambled Sobol quasi-Monte Carlo.
+- Uniform, normal, lognormal and triangular distributions.
+- Truncated normal and lognormal distributions.
+- Gaussian copula transformations.
+- Parameter bounds and random-stream isolation.
+
+### Statistical uncertainty
+
+- Mean uncertainty estimation.
+- Quantile confidence intervals.
+- Exceedance probability estimation.
+- Independent randomized replicate analysis.
+- Conservative and approximate uncertainty intervals.
+- Explicit detection of unavailable or unbounded intervals.
+
+### Scientific visualization
+
+- Empirical cumulative distribution functions.
+- Quantile and exceedance uncertainty figures.
+- Equal-budget sampling convergence figures.
+- CSV, MAT, PDF, PNG and FIG export.
+
+### Verification
+
+- Five analytical test functions.
+- Four sample sizes and 32 seeded replicates.
+- Clean compilation of seven Maxwell CUDA artifacts.
+- All 23 final regression commands passed.
+- Exact reproduction of 46 statistical MAT fields.
+- Byte-for-byte identical nine statistical CSV reports.
+- Verified compatibility with the unchanged v1.0.0
+  numerical source files.
+
+### Limitations
+
+- Approximate confidence intervals do not guarantee
+  nominal coverage for all applications.
+- Conservative intervals may be wide or unbounded.
+- Independent experimental greenhouse validation
+  remains a separate scientific task.
+- Physical power-loss checkpoint recovery remains untested.
+
+DOI: https://doi.org/10.5281/zenodo.25795494
+
 ## v1.0.0 (2026-12-30)
 
 First stable research-oriented release.
