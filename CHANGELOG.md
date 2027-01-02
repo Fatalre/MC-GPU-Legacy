@@ -1,5 +1,45 @@
 # Changelog
 
+## v1.3.0 (2027-01-02)
+
+Performance engineering and automatic backend selection release.
+
+### Added
+
+- Optional persistent process pools with poolMode='reuse'.
+- Calibrated automatic split selection using split='auto'.
+- Profile-based backend='auto' selection.
+- Built-in experimental Maxwell M6000/M4000 calibration profile.
+- Backend selection timing and pool reuse diagnostics.
+
+### Performance
+
+- Randomized GPU load distribution experiments.
+- Batch-size and CUDA thread-block optimization.
+- Optimized dual-GPU split of 0.74 for the tested configuration.
+- FP64 throughput of approximately 310,410 realizations/s.
+- 19.42x speedup against freshly measured MATLAB CPU execution.
+- 4.47x speedup against the frozen v1.2.0 dual-GPU baseline.
+
+### Verification
+
+- 18 autonomous legacy regression commands passed.
+- 100 boundary regression configurations passed.
+- Maximum boundary FP64 difference: 7.105427357601e-15 K.
+- Maximum boundary FP32 difference: 1.763020768308e-5 K.
+- Persistent checkpoint recovery and complete replay verified.
+- 20 final benchmark configurations passed.
+
+### Compatibility and limitations
+
+- Explicit backends and previous defaults are preserved.
+- Existing checkpoints remain tied to their original source hashes.
+- Calibrated automatic backend selection requires a matching profile.
+- Automatic backend selection is disabled for checkpoint-enabled jobs.
+- New automatic profiles are model-, precision- and hardware-specific.
+- Physical power-loss recovery was not tested in this release.
+- The full greenhouse scientific study was not repeated in this release.
+
 ## v1.2.0 (2026-12-30)
 
 Global sensitivity analysis and scientific verification release.

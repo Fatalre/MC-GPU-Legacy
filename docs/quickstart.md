@@ -31,3 +31,27 @@ disp(conv(conv.Output == 5,:));
 ~~~
 
 For an end-to-end demonstration, run demo_study_v09 from matlab/ after building PTX. It uses a pilot to select a backend, writes a checkpoint and stores input, results, convergence and calibration tables. A small workload can correctly select CPU due to initialization cost. See [API reference](api_reference.md) for timing boundaries.
+
+## Persistent Multi-GPU execution (v1.3.0)
+
+~~~matlab
+model = model_rk4nine('fma');
+[profile,splitProfile] = mc_profile_maxwell_v130();
+
+opts = struct('backend','multiptx', ...
+    'precision','double', ...
+    'gpuIndices',[1 2], ...
+    'batchSize',500000, ...
+    'ptxThreads',128, ...
+    'split','auto', ...
+    'splitProfile',splitProfile, ...
+    'poolMode','reuse');
+
+[Y,stats,info] = mc_run(model,P,opts);
+[Y2,stats2,info2] = mc_run(model,P,opts);
+
+delete(gcp('nocreate'));
+~~~
+
+These parameters are experimentally calibrated for the named
+M6000/M4000 FP64 FMA benchmark and are not universal defaults.

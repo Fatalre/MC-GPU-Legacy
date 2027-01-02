@@ -1,12 +1,12 @@
 # MC-GPU Legacy
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25807080.svg)](https://doi.org/10.5281/zenodo.25807080)
+Previous release archive: [10.5281/zenodo.25807080](https://doi.org/10.5281/zenodo.25807080).
 
 GPU-accelerated Monte Carlo engine for scientific
 computing and uncertainty quantification on legacy
 NVIDIA CUDA architectures.
 
-Version: 1.2.0 (stable release)
+Version: 1.3.0
 
 ## Features
 
@@ -21,6 +21,10 @@ Version: 1.2.0 (stable release)
 - SHA-256 checkpoint validation
 - Checkpoint recovery
 - Automatic backend calibration
+- Reusable process-based parallel pools
+- Calibrated dual-GPU load balancing
+- Profile-based automatic backend selection
+- Experimentally optimized batch and CUDA block sizes
 - Monte Carlo convergence analysis
 - Double-precision statistical postprocessing
 - Reproducible ordinary Monte Carlo sampling
@@ -78,6 +82,7 @@ Main functions:
 - multigpu
 - ptx
 - multiptx
+- auto
 
 ## Demonstration
 
@@ -85,25 +90,30 @@ Run from the matlab directory:
 
     demo_study_v09
 
-## Benchmark results
+## Benchmark results — v1.3.0
 
-Nine-state thermal ODE benchmark,
-1,000,000 Monte Carlo samples,
-1,440 RK4 integration steps per realization.
+Nine-state thermal RK4 benchmark, 1,440 integration steps
+per realization, 1,000,000 samples, FP64.
 
-CPU FP64: approximately 114.64 seconds.
+Median of three timed calls following warm-up.
 
-MATLAB Multi-GPU FP64:
-approximately 3.44 seconds.
+| Backend | Wall time (s) | Speedup vs CPU |
+|---|---:|---:|
+| MATLAB CPU | 62.549 | 1.00 |
+| Quadro M6000 PTX-FMA | 3.9975 | 15.65 |
+| M6000 + M4000 PTX-FMA | 3.2223 | 19.41 |
+| Automatic backend, active pool | 3.2215 | 19.42 |
 
-Observed FP64 speedup:
-approximately 33.34x.
+The active-pool automatic configuration achieved 310,410
+realizations per second and approximately 4.47x acceleration
+relative to the frozen v1.2.0 dual-GPU baseline.
 
-MATLAB M6000 FP32:
-approximately 0.164 seconds.
+Maximum observed FP64 difference: 1.421085471520e-14 K.
 
-FP32 and FP64 timings must not be
-interpreted as equal-precision comparisons.
+Pool startup is excluded from the warm multi-GPU measurements
+and was measured separately at 7.911076 s.
+
+See [v1.3.0 release verification](docs/release_verification_v130.md).
 
 ## Limitations
 
@@ -116,8 +126,11 @@ GPU kernels must be compatible with the selected
 backend. Arbitrary MATLAB code is not automatically
 converted to GPU code.
 
-Automatic backend selection uses pilot measurements
-and estimated execution time.
+The mc_autoplan interface uses pilot measurements.
+The new backend='auto' interface uses a previously calibrated
+hardware and model profile. It does not initiate a parallel
+pool automatically and does not support automatic backend
+selection for checkpoint-enabled jobs.
 
 Checkpoint recovery has passed simulated interruption and external SIGKILL recovery tests.
 Actual power-loss recovery requires further testing.
@@ -191,3 +204,9 @@ See:
 Standard Sobol indices require independent inputs.
 Independent experimental greenhouse validation
 remains a separate scientific task.
+
+## Performance engineering in v1.3.0
+
+- [Release verification](docs/release_verification_v130.md)
+- [MATLAB API reference](docs/api_reference.md)
+- [Performance benchmarks](docs/benchmarks.md)

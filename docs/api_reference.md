@@ -8,11 +8,14 @@ P: finite, nonempty, real numeric N-by-k matrix. Rows are realizations; columns 
 
 | Option | Default | Meaning |
 |---|---|---|
-| backend | 'gpu' | cpu, gpu, multigpu, ptx, multiptx |
+| backend | 'gpu' | cpu, gpu, multigpu, ptx, multiptx, auto |
 | precision | 'double' | double (FP64) or single (FP32) |
 | gpuIndex | 1 | One-based MATLAB index for single GPU |
 | gpuIndices | [1 2] | Two unique MATLAB indices for dual GPU |
-| split | 0.72 | Fraction of each block assigned to first device; strictly between 0 and 1 |
+| split | 0.72 | Numeric GPU fraction between 0 and 1, or 'auto' with a calibrated splitProfile |
+| poolMode | 'ephemeral' | 'ephemeral' closes an owned pool; 'reuse' retains a compatible Processes pool |
+| splitProfile | not set | Experimental profile for automatic split |
+| backendProfile | not set | Experimental profile for automatic backend selection |
 | batchSize | 100000 | Positive integer; maximum realizations per block |
 | checkpointDir | '' | Empty disables persistent checkpoints; otherwise use a dedicated directory |
 | stopAfterBlocks | Inf | Test hook: throw MCGPU:TestInterrupt after this many newly completed blocks |
@@ -29,7 +32,11 @@ The model struct requires nout (positive output count) and kernel64/args64 for d
 | ptx | MATLAB parallel.gpu.CUDAKernel |
 | multiptx | Two process workers, one CUDAKernel per GPU |
 
-Dual-GPU modes require two available GPUs and no pre-existing pool; the engine creates and closes its own Processes pool. The separate native CUDA executable is used by benchmark_native_v071, not an mc_run backend.
+Dual-GPU modes require two available GPUs.
+The default ephemeral mode creates and closes its own Processes pool.
+The reuse mode creates a two-worker Processes pool if absent,
+or reuses an existing compatible pool. The caller is responsible
+for explicitly closing a retained pool. The separate native CUDA executable is used by benchmark_native_v071, not an mc_run backend.
 
 Y is an N-by-nout CPU matrix of the selected precision in original input order. All results must be finite. The full input and output are retained in host RAM; batching limits per-block device allocation but is not out-of-core processing.
 
@@ -120,3 +127,36 @@ benchmark_greenhouse_cpu_final_v10(refRoot,outDir);
 
 See release_verification_v100.md for acceptance
 criteria, measured performance and scientific limitations.
+
+
+## Profile-based execution (v1.3.0)
+
+~~~matlab
+model = model_rk4nine('fma');
+[profile,splitProfile] = mc_profile_maxwell_v130();
+
+opts = struct('backend','auto', ...
+    'precision','double','backendProfile',profile);
+
+[Y,stats,info] = mc_run(model,P,opts);
+~~~
+
+Automatic backend selection does not start a pool.
+An absent or unmatched calibration profile uses CPU fallback.
+The supplied example profile is specific to the named FP64 FMA
+benchmark and tested M6000/M4000 configuration.
+
+Additional info fields include backendRequested, backendReason,
+backendSelectionSeconds, splitRequested, splitUsed, splitSource,
+poolMode, poolReused, poolStartupSeconds, gpuIndex, gpuIndices
+and ptxThreads.
+
+The selector executes before the internal wall timer.
+Use external tic/toc for complete call latency.
+
+For restartable calculations select an explicit backend
+and preserve its effective configuration. The automatic
+backend mode rejects nonempty checkpointDir.
+
+The explicit multiptx backend supports calibrated automatic
+split with a matching split profile and persistent checkpoints.

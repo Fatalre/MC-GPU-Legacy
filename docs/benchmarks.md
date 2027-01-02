@@ -50,3 +50,19 @@ benchmark_ptx_v073(100000)
 ~~~
 
 Record hardware, clocks/load, numerical precision, sample size, step count, toolchain, warm-up, number of repetitions, timing scope and all failed configurations. Keep raw logs and CSVs outside the source tree or in a versioned research artifact.
+
+## Final performance benchmark (v1.3.0)
+
+FP64, one million realizations, 1,440 RK4 integration steps.
+
+| Backend | Median time (s) |
+|---|---:|
+| CPU | 62.549 |
+| M6000 PTX-FMA | 3.9975 |
+| M6000/M4000 PTX-FMA, active pool | 3.2223 |
+| Automatic backend, active pool | 3.2215 |
+
+Maximum observed FP64 difference: 1.421085471520e-14 K.
+
+See [v1.3.0 release verification](release_verification_v130.md)
+for timing boundaries, verification results and limitations.

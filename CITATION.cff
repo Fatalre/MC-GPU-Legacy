@@ -26,6 +26,9 @@ abstract: >
   first-order and total-order Sobol indices, replicate-based
   estimator uncertainty, analytical benchmark verification,
   and a checkpoint-enabled greenhouse sensitivity application.
+  Version 1.3.0 introduces persistent parallel pools,
+  calibrated GPU load balancing, execution parameter
+  optimization and profile-based automatic backend selection.
 keywords:
   - Monte Carlo
   - GPU computing
@@ -48,6 +51,5 @@ keywords:
   - partial rank correlation
   - variance-based sensitivity analysis
   - numerical reproducibility
-version: "1.2.0"
-doi: "10.5281/zenodo.25807080"
-date-released: "2026-12-30"
+version: "1.3.0"
+date-released: "2027-01-02"

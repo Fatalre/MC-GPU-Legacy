@@ -24,3 +24,13 @@ Historical tests simulate interruption after two of five blocks (N=10000, batch=
 ## External process recovery
 
 RC2 additionally passed an external SIGKILL test with 100,000 samples. Two completed blocks were recovered in a new MATLAB process and 47 blocks were computed. Maximum CPU-reference difference was 0 K. Physical power-loss testing remains pending.
+
+## v1.3.0 persistent pool compatibility
+
+Explicit multi-GPU backends support optional pool reuse.
+The backend='auto' mode rejects checkpoint-enabled jobs
+to prevent unintended changes in the effective backend
+after a process restart.
+
+The calibrated split='auto' mode resolves the effective
+numeric split before checkpoint validation.

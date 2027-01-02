@@ -14,7 +14,8 @@ defaults = struct( ...
     'batchSize',100000, ...
     'checkpointDir','', ...
     'stopAfterBlocks',Inf, ...
-    'ptxThreads',128);
+    'ptxThreads',128, ...
+    'poolMode','ephemeral');
 
 fields = fieldnames(defaults);
 
@@ -34,11 +35,55 @@ validateattributes(opts.batchSize,{'numeric'}, ...
 validateattributes(model.nout,{'numeric'}, ...
     {'scalar','integer','positive'});
 
+backendRequested = char(opts.backend);
+backendReason = 'explicit';
+backendSelectionSeconds = 0;
+
+if strcmp(backendRequested,'auto')
+
+    assert(isempty(opts.checkpointDir), ...
+        'MCGPU:AutoBackendCheckpoint', ...
+        ['Auto backend cannot be used with checkpoints. ' ...
+         'Specify a fixed backend for restartable jobs.']);
+
+    selectionTimer = tic;
+
+    [opts,backendReason] = ...
+        mc_select_backend(model,size(P,1),opts);
+
+    backendSelectionSeconds = toc(selectionTimer);
+
+end
+
+splitRequested = opts.split;
+splitSource = 'manual';
+
+if ischar(opts.split) || ...
+        (isstring(opts.split) && isscalar(opts.split))
+
+    assert(strcmp(char(opts.split),'auto'), ...
+        'MCGPU:InvalidSplitMode', ...
+        'The only supported text split mode is auto.');
+
+    opts.split = resolveAutoSplit(model,opts);
+    splitSource = 'calibrated';
+
+end
+
 validateattributes(opts.split,{'numeric'}, ...
     {'scalar','>',0,'<',1});
 
 backend = char(opts.backend);
 precision = char(opts.precision);
+
+poolMode = char(opts.poolMode);
+
+assert(any(strcmp(poolMode,{'ephemeral','reuse'})), ...
+    'MCGPU:InvalidPoolMode', ...
+    'poolMode must be ephemeral or reuse.');
+
+poolReused = false;
+poolStartupSeconds = 0;
 
 N = size(P,1);
 
@@ -123,15 +168,48 @@ switch backend
         assert(gpuDeviceCount >= 2, ...
             'Two GPUs are required.');
 
-        assert(isempty(gcp('nocreate')), ...
-            'Close the existing parallel pool first.');
-
         devices = opts.gpuIndices;
 
         assert(numel(unique(devices)) == 2);
 
-        pool = parpool('Processes',2);
-        cleanup = onCleanup(@() delete(pool));
+        pool = gcp('nocreate');
+
+        switch poolMode
+
+            case 'ephemeral'
+
+                assert(isempty(pool), ...
+                    'Close the existing parallel pool first.');
+
+                poolTimer = tic;
+                pool = parpool('Processes',2);
+                poolStartupSeconds = toc(poolTimer);
+
+                cleanup = onCleanup(@() delete(pool));
+
+            case 'reuse'
+
+                if isempty(pool)
+
+                    poolTimer = tic;
+                    pool = parpool('Processes',2);
+                    poolStartupSeconds = toc(poolTimer);
+
+                else
+
+                    assert(isa(pool,'parallel.ProcessPool'), ...
+                        'MCGPU:InvalidPoolType', ...
+                        'A process-based pool is required.');
+
+                    assert(pool.NumWorkers == 2, ...
+                        'MCGPU:InvalidPoolSize', ...
+                        'Exactly two workers are required.');
+
+                    poolReused = true;
+
+                end
+
+        end
 
         spmd
             dev = gpuDevice(devices(spmdIndex));
@@ -280,6 +358,22 @@ stats.p025 = S(q(1),:);
 stats.median = S(q(2),:);
 stats.p975 = S(q(3),:);
 
+info.backendRequested = backendRequested;
+info.backendReason = backendReason;
+info.backendSelectionSeconds = backendSelectionSeconds;
+
+info.ptxThreads = opts.ptxThreads;
+info.gpuIndex = opts.gpuIndex;
+info.gpuIndices = opts.gpuIndices;
+
+info.splitRequested = splitRequested;
+info.splitUsed = opts.split;
+info.splitSource = splitSource;
+
+info.poolMode = poolMode;
+info.poolReused = poolReused;
+info.poolStartupSeconds = poolStartupSeconds;
+
 info.N = N;
 info.backend = backend;
 info.precision = precision;
@@ -362,5 +456,96 @@ Y = gather(Yg);
 
 assert(isa(Y,precision), ...
     'Unexpected PTX output precision.');
+
+end
+
+
+function split = resolveAutoSplit(model,opts)
+
+assert(isfield(opts,'splitProfile'), ...
+    'MCGPU:MissingSplitProfile', ...
+    'Auto split requires a calibrated splitProfile.');
+
+p = opts.splitProfile;
+
+assert(strcmp(p.modelName,model.name), ...
+    'MCGPU:SplitProfileMismatch', ...
+    'Model does not match the calibrated profile.');
+
+assert(isequal(p.modelArgs,model.args64), ...
+    'MCGPU:SplitProfileMismatch', ...
+    'Model arguments do not match the profile.');
+
+assert(strcmp(p.precision,opts.precision), ...
+    'MCGPU:SplitProfileMismatch', ...
+    'Precision does not match the profile.');
+
+assert(isequal(p.gpuIndices(:),opts.gpuIndices(:)), ...
+    'MCGPU:SplitProfileMismatch', ...
+    'GPU indices or order do not match the profile.');
+
+assert(p.batchSize == opts.batchSize, ...
+    'MCGPU:SplitProfileMismatch', ...
+    'Batch size does not match the profile.');
+
+assert(p.ptxThreads == opts.ptxThreads, ...
+    'MCGPU:SplitProfileMismatch', ...
+    'PTX threads do not match the profile.');
+
+devices = gpuDeviceTable;
+
+[found,idx] = ismember(opts.gpuIndices,devices.Index);
+
+assert(all(found), ...
+    'MCGPU:SplitProfileMismatch', ...
+    'Calibrated GPU devices are unavailable.');
+
+actualNames = string(devices.Name(idx));
+
+assert(isequal(actualNames(:),p.gpuNames(:)), ...
+    'MCGPU:SplitProfileMismatch', ...
+    'GPU device names do not match the profile.');
+
+switch char(opts.backend)
+
+    case 'multigpu'
+
+        label = "Dual-arrayfun";
+
+    case 'multiptx'
+
+        [~,kernelName] = fileparts(model.ptx64.file);
+
+        switch kernelName
+
+            case 'mc_cuda9_strict'
+                label = "Dual-PTX-strict";
+
+            case 'mc_cuda9_fma'
+                label = "Dual-PTX-FMA";
+
+            otherwise
+                error('MCGPU:UnknownProfileKernel', ...
+                    'PTX kernel is not calibrated.');
+
+        end
+
+    otherwise
+
+        error('MCGPU:InvalidAutoSplitBackend', ...
+            'Auto split requires a multi-GPU backend.');
+
+end
+
+idx = find(p.labels == label);
+
+assert(numel(idx)==1, ...
+    'MCGPU:SplitProfileMismatch', ...
+    'No unique calibrated split found.');
+
+split = p.splits(idx);
+
+validateattributes(split,{'numeric'}, ...
+    {'scalar','finite','>',0,'<',1});
 
 end
