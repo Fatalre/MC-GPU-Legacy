@@ -52,4 +52,5 @@ keywords:
   - variance-based sensitivity analysis
   - numerical reproducibility
 version: "1.3.0"
+doi: "10.5281/zenodo.25907421"
 date-released: "2027-01-02"

@@ -2,6 +2,8 @@
 
 Verification date: 2027-01-02.
 
+Release DOI: [10.5281/zenodo.25907421](https://doi.org/10.5281/zenodo.25907421).
+
 ## Scope
 
 Performance optimization of the MATLAB Monte Carlo engine

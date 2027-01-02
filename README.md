@@ -1,5 +1,7 @@
 # MC-GPU Legacy
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25907421.svg)](https://doi.org/10.5281/zenodo.25907421)
+
 Previous release archive: [10.5281/zenodo.25807080](https://doi.org/10.5281/zenodo.25807080).
 
 GPU-accelerated Monte Carlo engine for scientific
@@ -149,7 +151,7 @@ Actual power-loss recovery requires further testing.
 
 ## License and citation
 
-Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata. Archived release identifier: [10.5281/zenodo.25807080](https://doi.org/10.5281/zenodo.25807080).
+Source code is distributed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata. Current release DOI: [10.5281/zenodo.25907421](https://doi.org/10.5281/zenodo.25907421).
 
 ## Research applications
 
